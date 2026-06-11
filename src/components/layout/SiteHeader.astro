@@ -1,0 +1,95 @@
+---
+const navLinks = [
+  { href: '/', label: 'Inicio' },
+  { href: '/productos', label: 'Productos' },
+  { href: '/nosotros', label: 'Nosotros' },
+  { href: '/contacto', label: 'Contacto' },
+];
+
+const storeUrl = import.meta.env.TIENDANUBE_STORE_URL || 'https://suplelugano.mitiendanube.com';
+---
+
+<header class="sticky top-0 z-50 w-full border-b border-white/10 bg-surface/80 backdrop-blur-nav">
+  <div class="max-w-container mx-auto px-5 md:px-8 lg:px-16 flex items-center justify-between h-16 lg:h-20">
+    <!-- Logo / wordmark -->
+    <a href="/"
+       class="font-display uppercase text-label-md tracking-widest text-gold
+              hover:text-gold transition-colors duration-150
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+      Suple Lugano
+    </a>
+
+    <!-- Desktop nav -->
+    <nav aria-label="Navegación principal"
+         class="hidden lg:flex items-center gap-8">
+      {navLinks.map(link => (
+        <a href={link.href}
+           class="font-display uppercase text-label-md text-on-surface
+                  hover:text-gold transition-colors duration-150
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
+                  pb-1">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Right controls -->
+    <div class="flex items-center gap-4">
+      <!-- Cart icon link -->
+      <a href={`${storeUrl}/carrito`}
+         aria-label="Ir al carrito"
+         class="text-on-surface-variant hover:text-on-surface
+                transition-colors duration-150
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
+                p-2 rounded">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 5.2a1 1 0 00.9 1.4h12.8M10 21a1 1 0 100-2 1 1 0 000 2zm7 0a1 1 0 100-2 1 1 0 000 2z" />
+        </svg>
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button type="button"
+              id="hamburger-btn"
+              aria-controls="mobile-menu"
+              aria-expanded="false"
+              aria-label="Abrir menú"
+              class="lg:hidden text-on-surface p-2 rounded
+                     hover:text-gold transition-colors duration-150
+                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div id="mobile-menu"
+       aria-hidden="true"
+       class="lg:hidden bg-surface border-t border-white/10
+              overflow-hidden transition-all duration-200
+              [&[aria-hidden='true']]:max-h-0
+              [&[aria-hidden='false']]:max-h-screen">
+    <nav class="px-5 py-6 flex flex-col gap-4">
+      {navLinks.map(link => (
+        <a href={link.href}
+           class="font-display uppercase text-label-md text-on-surface
+                  hover:text-gold transition-colors duration-150
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('hamburger-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const isOpen = menu?.getAttribute('aria-hidden') === 'false';
+    menu?.setAttribute('aria-hidden', isOpen ? 'true' : 'false');
+    btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    btn.setAttribute('aria-label', isOpen ? 'Abrir menú' : 'Cerrar menú');
+  });
+</script>
