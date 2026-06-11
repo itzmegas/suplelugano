@@ -1,0 +1,64 @@
+project:
+  name: suple-lugano
+  display_name: Suple Lugano
+  description: Premium sports supplement e-commerce storefront
+  repository_root: .
+  language:
+    user_facing: es-AR
+    code: en
+
+stack:
+  framework: Astro
+  rendering: SSG
+  language: TypeScript
+  styling: Tailwind CSS
+
+commerce:
+  provider: Tiendanube REST API
+  data_fetch_strategy: build-time-only
+  cart_strategy: redirect_to_tiendanube_cart_checkout
+
+deployment:
+  hosting:
+    status: netlify
+    candidates:
+      - Cloudflare Pages  # fallback if needed
+      - Netlify
+
+sdd:
+  execution_mode: interactive
+  artifact_store:
+    - openspec
+    - engram
+  chained_pr_strategy: auto-forecast
+  review_budget_lines: 400
+  strict_tdd: true
+  phases:
+    - proposal
+    - spec
+    - design
+    - tasks
+    - apply
+    - verify
+  phase_rules:
+    apply_requires_approved_tasks: true
+    verify_requires_tests_and_evidence: true
+
+testing:
+  primary_runner: vitest
+  e2e_runner: playwright
+  commands:
+    unit: "pnpm vitest run"
+    watch: "pnpm vitest"
+    e2e: "pnpm playwright test"
+  policy:
+    test_first_required: true
+    ci_must_pass: true
+
+conventions:
+  content_language: es-AR
+  identifiers_language: en
+  naming:
+    files: kebab-case
+    variables_functions: camelCase
+    types_components: PascalCase
