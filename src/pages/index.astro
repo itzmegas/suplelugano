@@ -1,23 +1,67 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import CategoryGrid from '../components/home/CategoryGrid.astro';
+import FeaturedProducts from '../components/home/FeaturedProducts.astro';
+import TrustBar from '../components/home/TrustBar.astro';
+import NewsletterSection from '../components/home/NewsletterSection.astro';
 
-const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://suplelugano.com';
+// Placeholder data for static build — will be replaced with Tiendanube API data
+// when getStaticPaths is implemented with real API calls
+import type { Product, Category } from '@/lib/tiendanube/types';
+
+const placeholderCategories: Category[] = [
+	{ id: 1, name: { es: 'Proteínas' }, description: { es: '' }, handle: 'proteinas', parent: null, subcategories: [], google_shopping_category: null },
+	{ id: 2, name: { es: 'Creatina' }, description: { es: '' }, handle: 'creatina', parent: null, subcategories: [], google_shopping_category: null },
+	{ id: 3, name: { es: 'Pre Entrenos' }, description: { es: '' }, handle: 'pre-entrenos', parent: null, subcategories: [], google_shopping_category: null },
+	{ id: 4, name: { es: 'Vitaminas' }, description: { es: '' }, handle: 'vitaminas', parent: null, subcategories: [], google_shopping_category: null },
+];
+
+const placeholderProducts: Product[] = [
+	{
+		id: 1, name: { es: 'Proteína Whey Premium' }, description: { es: 'Proteína de suero de leche de máxima pureza.' },
+		handle: 'proteina-whey-premium', price: '4500', compare_at_price: '5500',
+		images: [], variants: [{ id: 1, price: '4500', compare_at_price: '5500', stock: 10, values: [{ es: 'Chocolate', en: 'Chocolate' }], sku: null, position: 1 }],
+		categories: [1], tags: 'proteina,whey', published: true, free_shipping: false, video_url: null,
+		created_at: '2025-01-01T00:00:00Z', updated_at: '2025-01-01T00:00:00Z',
+	},
+	{
+		id: 2, name: { es: 'Creatina Monohidrato' }, description: { es: 'Creatina pura micronizada para fuerza y potencia.' },
+		handle: 'creatina-monohidrato', price: '3200', compare_at_price: null,
+		images: [], variants: [{ id: 2, price: '3200', compare_at_price: null, stock: 15, values: [{ es: 'Sin sabor', en: 'Unflavored' }], sku: null, position: 1 }],
+		categories: [2], tags: 'creatina', published: true, free_shipping: true, video_url: null,
+		created_at: '2025-01-01T00:00:00Z', updated_at: '2025-01-01T00:00:00Z',
+	},
+	{
+		id: 3, name: { es: 'Pre Entreno Nitro' }, description: { es: 'Fórmula energizante de acción rápida para entrenamientos intensos.' },
+		handle: 'pre-entreno-nitro', price: '3800', compare_at_price: '4200',
+		images: [], variants: [{ id: 3, price: '3800', compare_at_price: '4200', stock: 8, values: [{ es: 'Frutilla', en: 'Strawberry' }], sku: null, position: 1 }],
+		categories: [3], tags: 'pre-entreno', published: true, free_shipping: false, video_url: null,
+		created_at: '2025-01-01T00:00:00Z', updated_at: '2025-01-01T00:00:00Z',
+	},
+	{
+		id: 4, name: { es: 'BCAA Recovery' }, description: { es: 'Aminoácidos ramificados para recuperación muscular.' },
+		handle: 'bcaa-recovery', price: '2900', compare_at_price: null,
+		images: [], variants: [{ id: 4, price: '2900', compare_at_price: null, stock: null, values: [{ es: 'Limonada', en: 'Lemonade' }], sku: null, position: 1 }],
+		categories: [4], tags: 'bcaa,recovery', published: true, free_shipping: false, video_url: null,
+		created_at: '2025-01-01T00:00:00Z', updated_at: '2025-01-01T00:00:00Z',
+	},
+];
+
+// In production, this data comes from fetchAllCategories() and fetchFeaturedProducts()
+// called in getStaticPaths(). For now, use placeholders.
+const categories = placeholderCategories;
+const featuredProducts = placeholderProducts;
 ---
 
 <SiteLayout
-  title="Suple Lugano | Suplementos Deportivos Premium"
-  description="Suplementación de grado técnico para atletas que no aceptan compromisos. Proteínas, creatina, pre-entrenos y más."
-  canonicalUrl={siteUrl}
+	title="Suple Lugano | Suplementos Deportivos Premium"
+	description="Suplementación de grado técnico para atletas que no aceptan compromisos. Proteínas, creatina, pre entrenos y más."
+	canonicalUrl={`${import.meta.env.PUBLIC_SITE_URL || 'https://suplelugano.com'}/`}
 >
-  <div class="flex flex-col items-center justify-center py-24 lg:py-32 text-center px-5">
-    <h1 class="font-display uppercase text-display-lg text-on-surface mb-6">
-      Suple <span class="text-gold">Lugano</span>
-    </h1>
-    <p class="text-on-surface-variant max-w-lg mb-10" style="font-size: 1.125rem; line-height: 1.6;">
-      Suplementación de grado técnico para atletas que no aceptan compromisos.
-    </p>
-    <p class="text-on-surface-variant" style="font-size: 1rem;">
-      Próximamente — Sitio en construcción.
-    </p>
-  </div>
+	<HeroSection />
+	<CategoryGrid categories={categories} />
+	<FeaturedProducts products={featuredProducts} />
+	<TrustBar />
+	<NewsletterSection />
 </SiteLayout>
