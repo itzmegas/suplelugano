@@ -1,0 +1,27 @@
+---
+import ProductCard from './ProductCard.astro';
+import type { Product } from '@/lib/tiendanube/types';
+
+interface Props {
+	products: Product[];
+	currency?: string;
+	categoryName?: string;
+}
+
+const { products, currency = 'ARS', categoryName } = Astro.props;
+---
+
+{products.length > 0 ? (
+	<ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 list-none p-0 m-0"
+	    aria-label="Lista de productos" role="list">
+		{products.map((product) => (
+			<li>
+				<ProductCard product={product} currency={currency} categoryName={categoryName} />
+			</li>
+		))}
+	</ul>
+) : (
+	<p class="text-body-lg text-on-surface-variant py-16 text-center">
+		No hay productos en esta categoría.
+	</p>
+)}

@@ -1,0 +1,54 @@
+---
+import { t } from '@/lib/tiendanube/helpers';
+import type { Category } from '@/lib/tiendanube/types';
+
+interface Props {
+	categories: Category[];
+	activeHandle?: string;
+}
+
+const { categories, activeHandle } = Astro.props;
+---
+
+<aside class="w-full lg:w-56 xl:w-64 shrink-0" aria-label="Filtros de categoría">
+	<!-- Mobile toggle — CSS-only <details> -->
+	<details class="lg:open group">
+		<summary class="lg:hidden flex items-center justify-between
+		                font-body uppercase text-label-md text-on-surface-variant
+		                tracking-wider py-3 px-4 rounded bg-surface-container-low
+		                cursor-pointer select-none list-none
+		                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+			Filtrar
+			<svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180"
+			     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+			</svg>
+		</summary>
+
+		<!-- Filter content — always visible lg+ -->
+		<div class="mt-4 lg:mt-0 space-y-6">
+			<div>
+				<p class="font-body uppercase text-label-md tracking-wider
+				          text-on-surface-variant mb-3 px-1">
+					Categoría
+				</p>
+				<ul class="space-y-1 list-none">
+					{categories.map((cat) => (
+						<li>
+							<a href={`/${cat.handle}`}
+							   class:list={[
+									'block px-3 py-2 rounded text-body-md transition-colors duration-150',
+									'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold',
+									cat.handle === activeHandle
+										? 'text-gold font-semibold bg-gold/5'
+										: 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container',
+								]}>
+								{t(cat.name)}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</details>
+</aside>
