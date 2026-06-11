@@ -1,0 +1,42 @@
+---
+import ProductCard from '../catalog/ProductCard.astro';
+import type { Product } from '@/lib/tiendanube/types';
+
+interface Props {
+	products: Product[];
+	currency?: string;
+}
+
+const { products, currency = 'ARS' } = Astro.props;
+---
+
+<section class="px-5 md:px-8 lg:px-16 py-section-md bg-surface">
+	<div class="max-w-container mx-auto">
+		<!-- Header row -->
+		<div class="flex items-end justify-between mb-2">
+			<div>
+				<h2 class="font-display uppercase text-headline-md text-on-surface">
+					Lo Más Vendido
+				</h2>
+				<p class="text-body-md text-on-surface-variant mt-2">
+					Selección premium para resultados extraordinarios.
+				</p>
+			</div>
+			<a href="/productos"
+			   class="font-body uppercase text-label-md text-on-surface-variant
+			          hover:text-gold transition-colors duration-150 shrink-0 mb-1
+			          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded">
+				Ver Todo
+			</a>
+		</div>
+
+		<hr class="border-none h-px bg-white/5 mt-4 mb-8" />
+
+		<!-- Product grid -->
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+			{products.slice(0, 4).map((product) => (
+				<ProductCard product={product} currency={currency} />
+			))}
+		</div>
+	</div>
+</section>

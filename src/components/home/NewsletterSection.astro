@@ -1,0 +1,30 @@
+---
+// NewsletterSection — mailto: fallback per OQ-3
+---
+
+<section class="px-5 md:px-8 lg:px-16 py-section-lg bg-floor">
+	<div class="max-w-container mx-auto text-center">
+		<h2 class="font-display uppercase text-headline-md lg:text-headline-lg text-on-surface mb-4">
+			Únete al Élite
+		</h2>
+		<p class="text-body-lg text-on-surface-variant max-w-lg mx-auto mb-10">
+			Recibí ofertas exclusivas, guías de entrenamiento y lanzamientos anticipados de productos.
+		</p>
+
+		<!-- Mailto fallback — replaces form until newsletter provider is decided -->
+		<div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+			<a href="mailto:contacto@suplelugano.com?subject=Newsletter"
+			   class="inline-flex items-center justify-center rounded
+			          bg-gold text-gold-on px-8 py-3
+			          font-display uppercase text-label-md tracking-wide
+			          hover:bg-gold-light transition-colors duration-150
+			          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
+			          focus-visible:ring-offset-2 focus-visible:ring-offset-floor">
+				Suscribirse
+			</a>
+			<span class="text-label-sm text-on-surface-variant/50">
+				Envianos un email para suscribirte
+			</span>
+		</div>
+	</div>
+</section>
