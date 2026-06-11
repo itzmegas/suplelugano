@@ -1,0 +1,25 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+}
+
+const { variant = 'primary', href, type = 'button', class: className = '' } = Astro.props;
+
+const baseClasses = 'inline-flex items-center justify-center font-display uppercase text-label-md tracking-wide transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-floor';
+
+const variantClasses: Record<string, string> = {
+  primary: 'rounded bg-gold text-gold-on hover:bg-gold-light py-3 px-6',
+  secondary: 'rounded border border-on-surface/10 text-on-surface hover:border-gold hover:text-gold py-3 px-6',
+  ghost: 'text-on-surface hover:text-gold',
+};
+
+const classes = `${baseClasses} ${variantClasses[variant] || variantClasses.primary} ${className}`.trim();
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag href={href} type={href ? undefined : type} class={classes}>
+  <slot />
+</Tag>

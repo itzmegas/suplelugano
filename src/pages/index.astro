@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || 'https://suplelugano.com';
+---
+
+<SiteLayout
+  title="Suple Lugano | Suplementos Deportivos Premium"
+  description="Suplementación de grado técnico para atletas que no aceptan compromisos. Proteínas, creatina, pre-entrenos y más."
+  canonicalUrl={siteUrl}
+>
+  <div class="flex flex-col items-center justify-center py-24 lg:py-32 text-center px-5">
+    <h1 class="font-display uppercase text-display-lg text-on-surface mb-6">
+      Suple <span class="text-gold">Lugano</span>
+    </h1>
+    <p class="text-on-surface-variant max-w-lg mb-10" style="font-size: 1.125rem; line-height: 1.6;">
+      Suplementación de grado técnico para atletas que no aceptan compromisos.
+    </p>
+    <p class="text-on-surface-variant" style="font-size: 1rem;">
+      Próximamente — Sitio en construcción.
+    </p>
+  </div>
+</SiteLayout>

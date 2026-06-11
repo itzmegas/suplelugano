@@ -1,0 +1,21 @@
+---
+interface Props {
+  text: string;
+  variant?: 'default' | 'premium' | 'new' | 'sold-out';
+}
+
+const { text, variant = 'default' } = Astro.props;
+
+const baseClasses = 'inline-block font-display uppercase text-label-sm rounded-full px-3 py-1';
+
+const variantClasses: Record<string, string> = {
+  default: 'bg-surface-container text-on-surface-variant',
+  premium: 'bg-surface-container text-gold',
+  'new': 'bg-surface-container text-gold',
+  'sold-out': 'bg-surface-container text-outline border border-outline/30',
+};
+---
+
+<span class={`${baseClasses} ${variantClasses[variant] || variantClasses.default}`}>
+  {text}
+</span>

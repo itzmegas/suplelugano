@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Página no encontrada | Suple Lugano"
+  description="La página que buscás no existe."
+  canonicalUrl={`${import.meta.env.PUBLIC_SITE_URL || 'https://suplelugano.com'}/404`}
+>
+  <div class="flex flex-col items-center justify-center py-24 lg:py-32 text-center px-5">
+    <h1 class="font-display uppercase text-display-lg text-on-surface mb-6">404</h1>
+    <p class="text-on-surface-variant mb-8" style="font-size: 1.125rem; line-height: 1.6;">
+      Página no encontrada. El contenido que buscás no existe o fue movido.
+    </p>
+    <a href="/"
+       class="inline-flex items-center justify-center rounded bg-gold text-gold-on
+              font-display uppercase text-label-md tracking-wide
+              hover:bg-gold-light transition-colors duration-150
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
+              focus-visible:ring-offset-2 focus-visible:ring-offset-floor
+              px-8 py-4">
+      Volver al inicio
+    </a>
+  </div>
+</SiteLayout>
