@@ -1,0 +1,105 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+	title="Política de Envíos | Suple Lugano"
+	description="Información sobre envíos, tiempos de entrega y cobertura de Suple Lugano."
+	canonicalUrl={`${import.meta.env.PUBLIC_SITE_URL || 'https://suplelugano.com'}/envios`}
+>
+	<section class="px-5 md:px-8 lg:px-16 py-section-lg bg-floor">
+		<div class="max-w-3xl mx-auto">
+
+			<h1 class="font-display uppercase text-headline-lg text-on-surface mb-6">
+				Política de <span class="text-gold">Envíos</span>
+			</h1>
+
+			<p class="text-body-lg text-on-surface-variant leading-relaxed mb-8">
+				Queremos que recibas tus suplementos lo antes posible. Acá te contamos todo lo que necesitás saber sobre nuestros envíos.
+			</p>
+
+			<hr class="border-none h-px bg-white/5 mb-8" />
+
+			<!-- Tabla de tiempos de entrega -->
+			<div class="mb-12">
+				<h2 class="font-display uppercase text-headline-md text-on-surface mb-6">
+					Tiempos de Entrega
+				</h2>
+				<div class="overflow-x-auto">
+					<table class="w-full text-left">
+						<thead>
+							<tr class="border-b border-white/10">
+								<th class="font-display uppercase text-label-sm text-on-surface-variant tracking-wider pb-3 pr-4">Zona</th>
+								<th class="font-display uppercase text-label-sm text-on-surface-variant tracking-wider pb-3 pr-4">Tiempo Estimado</th>
+								<th class="font-display uppercase text-label-sm text-on-surface-variant tracking-wider pb-3">Costo</th>
+							</tr>
+						</thead>
+						<tbody class="text-body-md text-on-surface-variant">
+							<tr class="border-b border-white/5">
+								<td class="py-4 pr-4 text-on-surface">CABA y GBA</td>
+								<td class="py-4 pr-4">24–48 horas</td>
+								<td class="py-4">Gratis en compras +$15.000</td>
+							</tr>
+							<tr class="border-b border-white/5">
+								<td class="py-4 pr-4 text-on-surface">Interior de Buenos Aires</td>
+								<td class="py-4 pr-4">2–4 días hábiles</td>
+								<td class="py-4">Gratis en compras +$20.000</td>
+							</tr>
+							<tr class="border-b border-white/5">
+								<td class="py-4 pr-4 text-on-surface">Resto del país</td>
+								<td class="py-4 pr-4">3–7 días hábiles</td>
+								<td class="py-4">Según destino</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<hr class="border-none h-px bg-white/5 mb-8" />
+
+			<!-- Detalles -->
+			<div class="space-y-8">
+				<div>
+					<h2 class="font-display uppercase text-headline-md text-on-surface mb-3">
+						Envío Gratis
+					</h2>
+					<p class="text-body-lg text-on-surface-variant leading-relaxed">
+						Los productos marcados con <span class="text-gold font-semibold">Envío Gratis</span> tienen envío gratuito a todo el país, sin monto mínimo. Para el resto de los productos, el envío es gratuito a partir de los montos indicados en la tabla.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="font-display uppercase text-headline-md text-on-surface mb-3">
+						Seguimiento de Envío
+					</h2>
+					<p class="text-body-lg text-on-surface-variant leading-relaxed">
+						Una vez que tu pedido es despachado, vas a recibir un email con el número de seguimiento para rastrear tu paquete en tiempo real.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="font-display uppercase text-headline-md text-on-surface mb-3">
+						Cambios y Devoluciones
+					</h2>
+					<p class="text-body-lg text-on-surface-variant leading-relaxed">
+						Si tu producto llega en mal estado o no es lo que pediste, contactanos dentro de las 48 horas y lo resolvemos. Los suplementos sells sellten no se pueden devolver por razones de higiene, pero si hay un problema con tu pedido, escribimos y encontramos una solución.
+					</p>
+				</div>
+
+				<div>
+					<h2 class="font-display uppercase text-headline-md text-on-surface mb-3">
+						Preguntas
+					</h2>
+					<p class="text-body-lg text-on-surface-variant leading-relaxed">
+						¿Tenés dudas sobre el envío? Escribinos a
+						<a href="mailto:contacto@suplelugano.com" class="text-gold hover:text-gold-light transition-colors duration-150">
+							contacto@suplelugano.com
+						</a>
+						y te respondemos lo antes posible.
+					</p>
+				</div>
+			</div>
+
+		</div>
+	</section>
+</SiteLayout>
