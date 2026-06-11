@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Product Catalog | SUPLE LUGANO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            height: 16px;
+            width: 16px;
+            background: #C8A45D;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #454747;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#313030",
+                      "on-tertiary-container": "#3e3d3d",
+                      "secondary-fixed": "#e2e2e2",
+                      "outline-variant": "#4d4639",
+                      "primary-fixed": "#ffdea3",
+                      "background": "#131313",
+                      "secondary": "#c6c6c7",
+                      "error": "#ffb4ab",
+                      "surface-container-highest": "#353534",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "tertiary": "#c8c6c5",
+                      "on-primary": "#402d00",
+                      "inverse-primary": "#775a1a",
+                      "surface-dim": "#131313",
+                      "surface-container-low": "#1c1b1b",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "inverse-surface": "#e5e2e1",
+                      "surface-container-high": "#2a2a2a",
+                      "on-primary-fixed": "#261900",
+                      "surface-bright": "#3a3939",
+                      "on-surface": "#e5e2e1",
+                      "primary": "#e8c177",
+                      "surface-container": "#201f1f",
+                      "tertiary-container": "#aaa8a8",
+                      "primary-fixed-dim": "#e8c177",
+                      "on-error-container": "#ffdad6",
+                      "on-background": "#e5e2e1",
+                      "outline": "#9a8f80",
+                      "tertiary-fixed-dim": "#c8c6c5",
+                      "surface": "#131313",
+                      "on-secondary-container": "#b4b5b5",
+                      "surface-variant": "#353534",
+                      "secondary-container": "#454747",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-tertiary": "#313030",
+                      "on-primary-fixed-variant": "#5c4202",
+                      "on-secondary": "#2f3131",
+                      "on-primary-container": "#513a00",
+                      "on-error": "#690005",
+                      "error-container": "#93000a",
+                      "surface-tint": "#e8c177",
+                      "tertiary-fixed": "#e5e2e1",
+                      "on-secondary-fixed-variant": "#454747",
+                      "primary-container": "#c8a45d",
+                      "on-tertiary-fixed-variant": "#474646",
+                      "on-surface-variant": "#d1c5b4",
+                      "on-tertiary-fixed": "#1c1b1b"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1280px",
+                      "margin-desktop": "64px",
+                      "margin-mobile": "20px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Montserrat"],
+                      "display-lg": ["Montserrat"],
+                      "headline-lg": ["Montserrat"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Montserrat"]
+              },
+              "fontSize": {
+                      "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                      "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                      "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-white/10">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-black text-primary tracking-tighter">SUPLE LUGANO</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md uppercase tracking-widest" href="#">Shop</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md uppercase tracking-widest hover:text-primary transition-all duration-300" href="#">Protein</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md uppercase tracking-widest hover:text-primary transition-all duration-300" href="#">Performance</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-md text-label-md uppercase tracking-widest hover:text-primary transition-all duration-300" href="#">Recovery</a>
+</div>
+<div class="flex items-center space-x-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95">shopping_cart</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95">person</button>
+<button class="md:hidden material-symbols-outlined text-on-surface">menu</button>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20">
+<!-- Header & Toolbar -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">PRODUCT CATALOG</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Technical performance supplements for elite athletes.</p>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Sort by</span>
+<div class="relative group">
+<button class="flex items-center gap-2 font-label-md text-label-md bg-surface-container px-4 py-2 border border-white/10 hover:border-primary/50 transition-colors">
+<span>Featured</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+<!-- Dropdown mockup -->
+<div class="absolute right-0 mt-2 w-48 bg-surface-container-high border border-white/10 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
+<a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-highest" href="#">Price: Low to High</a>
+<a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-highest" href="#">Price: High to Low</a>
+<a class="block px-4 py-2 font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container-highest" href="#">Newest First</a>
+</div>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="md:col-span-3 space-y-10">
+<!-- Categories -->
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-6 uppercase tracking-widest">Category</h3>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-primary flex justify-between items-center" href="#">All Products <span class="text-xs opacity-50">128</span></a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex justify-between items-center" href="#">Whey Isolate <span class="text-xs opacity-50">42</span></a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex justify-between items-center" href="#">Pre-Workout <span class="text-xs opacity-50">18</span></a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex justify-between items-center" href="#">BCAA/EAA <span class="text-xs opacity-50">24</span></a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors flex justify-between items-center" href="#">Vitamins <span class="text-xs opacity-50">14</span></a></li>
+</ul>
+</div>
+<!-- Price Slider -->
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-6 uppercase tracking-widest">Price Range</h3>
+<input class="w-full h-1 bg-surface-container-highest appearance-none cursor-pointer accent-primary mb-4" max="200" min="0" type="range" value="120"/>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>$0</span>
+<span class="text-primary font-bold">$120+</span>
+</div>
+</div>
+<!-- Brands -->
+<div>
+<h3 class="font-label-md text-label-md text-on-surface mb-6 uppercase tracking-widest">Brand Selection</h3>
+<div class="space-y-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-white/20 bg-surface-container text-primary focus:ring-primary focus:ring-offset-background transition-all" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface">Lugano Labs</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-white/20 bg-surface-container text-primary focus:ring-primary focus:ring-offset-background transition-all" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface">Iron Elite</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-white/20 bg-surface-container text-primary focus:ring-primary focus:ring-offset-background transition-all" type="checkbox"/>
+<span class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-surface">Precision Nutrition</span>
+</label>
+</div>
+</div>
+</aside>
+<!-- Product Grid -->
+<div class="md:col-span-9">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Product Card 1 -->
+<article class="group bg-surface-container relative flex flex-col h-full border border-transparent hover:border-white/10 transition-all duration-500">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container-highest flex items-center justify-center p-8">
+<img alt="Lugano Protein" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out" data-alt="A minimalist studio photograph of a premium matte black supplement container on a clean, light gray architectural concrete surface. The lighting is high-key and professional, emphasizing the sleek textures and sophisticated dark aesthetic of the brand. The overall mood is cold, technical, and high-performance, fitting for a luxury athletic supplement catalog." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnMLRjHtyP4WjpQNyHFmoNNtb8kCvwD5UjYp6YMmsAeViik-fsMYgPPkIIELqByZkSCvgh2EPfv29An-jrfhoy3g1O0yajsoUujgph6jBEkD7o7slrB9XWdHE3yGBUkAOKLqx182ozG00L1N7D1e-DH65A6W0xSy78ZgGxb42f8uOiA9MwYQ3RLxbNKL-xn--nzm9zikdoKqLUdpi8tcXCfZGB_uXDEDmuT13f0nRZSYXrtYh7TFcFW3cA7MwhSFuZy0dM1UGfglY"/>
+<span class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 font-label-sm text-label-sm tracking-widest uppercase">New</span>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-[18px] text-on-surface leading-tight uppercase">Whey Isolate Precision</h4>
+<span class="font-headline-md text-[18px] text-primary">$64.00</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-6 flex-grow">25g Protein / 0g Sugar / Fast Absorption</p>
+<button class="w-full bg-primary text-on-primary py-3 font-label-md text-label-md uppercase tracking-widest hover:bg-primary-container transition-colors active:scale-95 duration-150">Add to Cart</button>
+</div>
+</article>
+<!-- Product Card 2 -->
+<article class="group bg-surface-container relative flex flex-col h-full border border-transparent hover:border-white/10 transition-all duration-500">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container-highest flex items-center justify-center p-8">
+<img alt="Performance Booster" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out" data-alt="A clean, minimalist product shot of a translucent white supplement bottle with bold black typography, set against a stark white studio background with soft grey shadows. The aesthetic is extremely clinical and high-end, utilizing a monochromatic palette with subtle warm tones. The lighting is diffused to highlight the clean lines and technical quality of the packaging." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAow8_-FjRi9yC_uISYmG2zxx5-KMlLRG09EbxhTQ7nIBWCxZYEWin25vbxZUNxk6ilLAVJZoJB_jGH_kv76EJmMmkQPjhhBTbUuJcouB_X-Ha2jWcuptzOhmA0GQ2GVSN-tTwT2kyX76e8mUsq5fhwmKIcFDhY7-IGbX6vCY-Xrs6l00s_VCvem7saVASCl6CR4CFx8F1JVrb6c2xBHeYTEA-j9Z1GS3BltXaVibMLWvVLEDRuX6xqAFzO1O7f64vlSoJz_q8PKus"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-[18px] text-on-surface leading-tight uppercase">Nitro-X Pre-Workout</h4>
+<span class="font-headline-md text-[18px] text-primary">$49.00</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-6 flex-grow">Intense Energy / Laser Focus / Massive Pump</p>
+<button class="w-full bg-primary text-on-primary py-3 font-label-md text-label-md uppercase tracking-widest hover:bg-primary-container transition-colors active:scale-95 duration-150">Add to Cart</button>
+</div>
+</article>
+<!-- Product Card 3 -->
+<article class="group bg-surface-container relative flex flex-col h-full border border-transparent hover:border-white/10 transition-all duration-500">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container-highest flex items-center justify-center p-8">
+<img alt="Recovery Complex" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out" data-alt="Technical photography of a high-end supplement jar featuring minimalist labels and gold foil accents. The container is placed on a black marble pedestal with a dark, moody background illuminated by a single directional light source that creates dramatic highlights. The visual style is premium and exclusive, emphasizing athletic sophistication and luxurious quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAV7LvcThP6L02hBYTOCKxwOeVwahJ2Rp8f_jp3zYc16PAejdIzGeuTYttwh2dLDnU4-ZvKhb2_G4mm1MAL8pr0A3YTOllZ2dO2FbBS2mwO5L7lwqqEVfwnVQ3AGl671Chqhw-OZRNFyP9F0C_EDO8C2YzIpPgtruJUJfpCLtLO5zm3t-rec-4636NFTereJ5mAOzCL19DmOGsAQR0vCHL-jDQrL0xxlk7YDH8bc-xE5MTPl9p61Bn4LmbBXkdsyI84yWw4o_vA-Q"/>
+<span class="absolute top-4 left-4 bg-white/10 backdrop-blur-md text-on-surface border border-white/20 px-3 py-1 font-label-sm text-label-sm tracking-widest uppercase">Best Seller</span>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-[18px] text-on-surface leading-tight uppercase">Elite BCAA 2:1:1</h4>
+<span class="font-headline-md text-[18px] text-primary">$38.00</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-6 flex-grow">Rapid Recovery / Muscle Preservation / Zero Calorie</p>
+<button class="w-full bg-primary text-on-primary py-3 font-label-md text-label-md uppercase tracking-widest hover:bg-primary-container transition-colors active:scale-95 duration-150">Add to Cart</button>
+</div>
+</article>
+<!-- Product Card 4 -->
+<article class="group bg-surface-container relative flex flex-col h-full border border-transparent hover:border-white/10 transition-all duration-500">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container-highest flex items-center justify-center p-8">
+<img alt="Multivitamin" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out" data-alt="A professional product shot of high-quality supplement capsules spilling onto a clean, white surface from a dark amber glass bottle. The lighting is soft and natural, emphasizing the purity and scientific precision of the product. The composition is minimalist and balanced, with a monochromatic gray and white palette that exudes clarity and high-performance health standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDRw8IZITBgeEYU7Pqf_mZpQEjrd8_seBYf00aEt32abCHBMYobTrBzZg4q7Llr5uMfq9cv8jWTnC7GkMdiAv6KFtAgIXkar2GlmYEDIDy998bkqynaIu1jjnTIJcGlDWUBCZaRZhLB_uaKa40l6XfH-WQkYkcEtfmmFwIpKN0ucYIy_T2ITgXZOxlVzujdtwGWBRLeSbCClZorgYvvKFgkN4h9HqACxQTjv0edyWx6p0YUnEeKwF5kxnqGwdZUQXZkMRooK9JqiU"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-[18px] text-on-surface leading-tight uppercase">V-Armor Multi</h4>
+<span class="font-headline-md text-[18px] text-primary">$32.00</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-6 flex-grow">Daily Support / Optimized Micronutrients / Immune Bio</p>
+<button class="w-full bg-primary text-on-primary py-3 font-label-md text-label-md uppercase tracking-widest hover:bg-primary-container transition-colors active:scale-95 duration-150">Add to Cart</button>
+</div>
+</article>
+<!-- Product Card 5 -->
+<article class="group bg-surface-container relative flex flex-col h-full border border-transparent hover:border-white/10 transition-all duration-500">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container-highest flex items-center justify-center p-8">
+<img alt="Creatine" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out" data-alt="A stark studio shot of a technical performance supplement in a sleek, semi-transparent black bottle with metallic gold lid. The bottle sits on a reflective black surface, creating a mirror effect. The lighting is dramatic and low-key, highlighting the premium curves and textures of the packaging, evoking a sense of powerful athleticism and high-end exclusivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-FgsBlUcG_QdAzv4iJJQYzMyzaCfAmU7dhJcx5YQfEySCrQus1BESI9olFnVDpGd93si7cSxZO-GRcLLPdIunkoP22qQ29PusneyL1GVSB1i3yXRxKXZV2jiot_IwdTrDKXDvTTPmGZb7NKUgc2Nfx1K8rhWqRJ98X3ACOzSYNz6YpTTbnzAwcKGG9hngv0uELruaRf5AFV1wzMPH66KZuXc5CLkuxCe5y_z2_114PXWmWtDbqKeXUC6yON_mT-Ty2J2uf8-M3_8"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-[18px] text-on-surface leading-tight uppercase">Cre-Core Pure</h4>
+<span class="font-headline-md text-[18px] text-primary">$29.00</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-6 flex-grow">Monohydrate / Micronized / Strength Expansion</p>
+<button class="w-full bg-primary text-on-primary py-3 font-label-md text-label-md uppercase tracking-widest hover:bg-primary-container transition-colors active:scale-95 duration-150">Add to Cart</button>
+</div>
+</article>
+<!-- Product Card 6 -->
+<article class="group bg-surface-container relative flex flex-col h-full border border-transparent hover:border-white/10 transition-all duration-500">
+<div class="relative overflow-hidden aspect-[4/5] bg-surface-container-highest flex items-center justify-center p-8">
+<img alt="ZMA" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 ease-out" data-alt="Modern minimalist photograph of a high-performance supplement container with carbon fiber texture accents and white typographic branding. The product is set in a brutalist architectural setting with raw concrete and dramatic angular shadows. The color palette is strictly monochrome with deep blacks and bright whites, creating a look of ultimate discipline and technical excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoUYMQSW9taC4cl0Ao-eJfdryS6otmRasapxsHlvnGouemEut__-_kFI9j8zp3amwRCdGnPcbJ6kSo0wOC05lT9wgaNm1QHhyYno9oyyq5ZwpOdJR5PPmKK7uKQRcNH698BhuInALIJeI7Lq7neEmFxKuOmR5-uNKH2AQlGaUDlnfwiEE9ddOPyL6tjVs6bVhx1Zc3eC3vu3-MV-jaSm07n4PJBRaqbYyT1xK4496c8NDrOAAvoWnqdQuAx0nMJDfwhJ4cJINMbsQ"/>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-[18px] text-on-surface leading-tight uppercase">Sleep &amp; Recover ZMA</h4>
+<span class="font-headline-md text-[18px] text-primary">$35.00</span>
+</div>
+<p class="font-body-md text-[14px] text-on-surface-variant mb-6 flex-grow">Zinc / Magnesium / B6 / Hormonal Optimization</p>
+<button class="w-full bg-primary text-on-primary py-3 font-label-md text-label-md uppercase tracking-widest hover:bg-primary-container transition-colors active:scale-95 duration-150">Add to Cart</button>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="mt-20 flex justify-center items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors disabled:opacity-20" disabled="">chevron_left</button>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center font-label-md text-label-md bg-primary text-on-primary">1</button>
+<button class="w-10 h-10 flex items-center justify-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">3</button>
+<span class="w-10 h-10 flex items-end justify-center text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors">12</button>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">chevron_right</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 bg-surface-container-lowest border-t border-white/5">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-6 space-y-6">
+<div class="font-headline-md text-headline-md font-black text-primary">SUPLE LUGANO</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Defining the future of athletic supplementation through precision, quality, and technical discipline.</p>
+</div>
+<div class="md:col-span-3 space-y-6">
+<h5 class="font-label-md text-label-md text-on-surface uppercase tracking-widest">Navigation</h5>
+<ul class="space-y-3">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Shop</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Protein</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Performance</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Recovery</a></li>
+</ul>
+</div>
+<div class="md:col-span-3 space-y-6">
+<h5 class="font-label-md text-label-md text-on-surface uppercase tracking-widest">Support</h5>
+<ul class="space-y-3">
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="md:col-span-12 pt-12 mt-12 border-t border-white/5">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant opacity-50">© 2024 SUPLE LUGANO. ATHLETIC PRECISION.</p>
+<div class="flex gap-6">
+<a class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" href="#">share</a>
+<a class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" href="#">group</a>
+<a class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" href="#">mail</a>
+</div>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple Interaction: Change active sorting
+        document.querySelectorAll('.group a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const btnText = document.querySelector('.group button span');
+                btnText.textContent = e.target.textContent;
+            });
+        });
+
+        // Price slider update
+        const slider = document.querySelector('input[type="range"]');
+        const priceDisplay = slider.nextElementSibling.querySelector('.text-primary');
+        slider.addEventListener('input', (e) => {
+            priceDisplay.textContent = `$${e.target.value}+`;
+        });
+    </script>
+</body></html>

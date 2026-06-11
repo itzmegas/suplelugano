@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-container": "#3e3d3d",
+                        "secondary-fixed": "#e2e2e2",
+                        "outline-variant": "#4d4639",
+                        "primary-fixed": "#ffdea3",
+                        "background": "#131313",
+                        "secondary": "#c6c6c7",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353534",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "tertiary": "#c8c6c5",
+                        "on-primary": "#402d00",
+                        "inverse-primary": "#775a1a",
+                        "surface-dim": "#131313",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed": "#261900",
+                        "surface-bright": "#3a3939",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#e8c177",
+                        "surface-container": "#201f1f",
+                        "tertiary-container": "#aaa8a8",
+                        "primary-fixed-dim": "#e8c177",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e5e2e1",
+                        "outline": "#9a8f80",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "surface": "#131313",
+                        "on-secondary-container": "#b4b5b5",
+                        "surface-variant": "#353534",
+                        "secondary-container": "#454747",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary": "#313030",
+                        "on-primary-fixed-variant": "#5c4202",
+                        "on-secondary": "#2f3131",
+                        "on-primary-container": "#513a00",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "surface-tint": "#e8c177",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#454747",
+                        "primary-container": "#c8a45d",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "on-surface-variant": "#d1c5b4",
+                        "on-tertiary-fixed": "#1c1b1b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { background-color: #0A0A0A; color: #e5e2e1; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .product-gradient { background: radial-gradient(circle at center, #201f1f 0%, #0A0A0A 100%); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="w-full sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-white/10">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-black text-primary tracking-tighter" href="#">SUPLE LUGANO</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors" href="#">Shop</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors" href="#">Protein</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors" href="#">Performance</a>
+<a class="font-label-md text-label-md uppercase tracking-widest text-on-surface-variant hover:text-on-surface transition-colors" href="#">Recovery</a>
+</div>
+<div class="flex gap-6 items-center">
+<button class="text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24">
+<!-- Product Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:items-start">
+<!-- Image Gallery Cluster -->
+<div class="lg:col-span-7 grid grid-cols-1 gap-4">
+<div class="aspect-[4/3] w-full bg-surface-container overflow-hidden product-gradient flex items-center justify-center relative group">
+<img alt="Creatina Micronizada Pura" class="w-4/5 h-auto object-contain transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjer-vKCxgPAdtyYW6sZ3FWFHJsXPofGBwFjvGEY3wGJwok30kBYQdJUKFTaE22jEulkssUZMt9vKfuWmqrysf8HCjZhHvVHgI7uSTdd4prBp33GzI8tIzybDsvGOjUdISG-5YDBea3IkttzTXYJ3rnRM-N_B7SwblhCsxxrCz2HdbhC6RVlmXQyWvSr4Nvt4ml8EKH58qiFrxolFogytpT-bTt_WOSFWpKh75VcvxPIBury3nIZew0JRgNjcUcf6gRIU9JxVkwCo"/>
+<div class="absolute top-6 left-6">
+<span class="bg-primary text-background font-label-md text-label-sm px-4 py-1 uppercase tracking-widest font-bold">New Formula</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="aspect-square bg-surface-container-high border border-white/5 opacity-50 hover:opacity-100 transition-opacity cursor-pointer flex items-center justify-center">
+<img alt="Thumbnail 1" class="w-3/4 h-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjer-vKCxgPAdtyYW6sZ3FWFHJsXPofGBwFjvGEY3wGJwok30kBYQdJUKFTaE22jEulkssUZMt9vKfuWmqrysf8HCjZhHvVHgI7uSTdd4prBp33GzI8tIzybDsvGOjUdISG-5YDBea3IkttzTXYJ3rnRM-N_B7SwblhCsxxrCz2HdbhC6RVlmXQyWvSr4Nvt4ml8EKH58qiFrxolFogytpT-bTt_WOSFWpKh75VcvxPIBury3nIZew0JRgNjcUcf6gRIU9JxVkwCo"/>
+</div>
+<div class="aspect-square bg-surface-container-high border border-white/10 hover:border-primary/50 transition-all cursor-pointer flex items-center justify-center p-4">
+<div class="w-full h-full bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">play_circle</span>
+</div>
+</div>
+<div class="aspect-square bg-surface-container-high border border-white/5 opacity-50 hover:opacity-100 transition-opacity cursor-pointer flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined block text-on-surface-variant">nutrition</span>
+<p class="text-[8px] uppercase font-bold tracking-tighter mt-1">Facts</p>
+</div>
+</div>
+<div class="aspect-square bg-surface-container-high border border-white/5 opacity-50 hover:opacity-100 transition-opacity cursor-pointer flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined block text-on-surface-variant">verified</span>
+<p class="text-[8px] uppercase font-bold tracking-tighter mt-1">Quality</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Product Info -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<header>
+<p class="font-label-md text-label-md text-primary uppercase tracking-[0.2em] mb-4">Performance Series</p>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase mb-4 leading-tight">Creatina Micronizada Pura</h1>
+<p class="font-headline-md text-headline-md text-primary">$45.900 <span class="text-on-surface-variant text-body-md line-through ml-3">$52.000</span></p>
+</header>
+<div class="flex flex-col gap-6">
+<p class="font-body-lg text-body-lg text-on-surface-variant">Optimiza tu rendimiento explosivo y acelera la recuperación muscular con nuestra creatina de grado farmacéutico. Pureza garantizada sin rellenos.</p>
+<ul class="flex flex-col gap-4">
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">100% Micronizada</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">Sin Sabor / Fácil Mezclado</span>
+</li>
+<li class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md uppercase tracking-wider">5g por servicio</span>
+</li>
+</ul>
+</div>
+<div class="pt-4 flex flex-col gap-4">
+<button class="w-full bg-primary py-6 font-headline-md text-[18px] text-background uppercase tracking-widest hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-4 group">
+                        Agregar al Carrito
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-center font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Envío gratis en compras superiores a $150.000</p>
+</div>
+<!-- Technical Specs Accordion -->
+<div class="mt-8 border-t border-white/10">
+<details class="group border-b border-white/10" open="">
+<summary class="flex justify-between items-center py-6 cursor-pointer list-none">
+<span class="font-label-md text-label-md uppercase tracking-[0.1em] text-on-surface">Información Nutricional</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pb-6 px-4">
+<div class="grid grid-cols-2 gap-y-4 font-body-md text-on-surface-variant">
+<div class="border-b border-white/5 pb-2">Servicio</div>
+<div class="border-b border-white/5 pb-2 text-right">5g (1 scoop)</div>
+<div class="border-b border-white/5 pb-2">Creatina Monohidrato</div>
+<div class="border-b border-white/5 pb-2 text-right text-primary">5000mg</div>
+<div class="border-b border-white/5 pb-2">Calorías</div>
+<div class="border-b border-white/5 pb-2 text-right">0 kcal</div>
+<div class="border-b border-white/5 pb-2">Servicios por envase</div>
+<div class="border-b border-white/5 pb-2 text-right">60</div>
+</div>
+</div>
+</details>
+<details class="group border-b border-white/10">
+<summary class="flex justify-between items-center py-6 cursor-pointer list-none">
+<span class="font-label-md text-label-md uppercase tracking-[0.1em] text-on-surface">Uso Sugerido</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pb-6 px-4 font-body-md text-on-surface-variant space-y-4">
+<p>Mezclar un servicio (5g) en 250ml de agua o tu bebida favorita. Consumir preferiblemente después del entrenamiento para optimizar la síntesis proteica.</p>
+<p>No requiere fase de carga. Mantener hidratación adecuada durante el día.</p>
+</div>
+</details>
+</div>
+</div>
+</div>
+<!-- Related Products Section -->
+<section class="mt-32">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+<div>
+<p class="font-label-md text-label-md text-primary uppercase tracking-[0.2em] mb-2">Build your elite kit</p>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-md text-on-surface uppercase">Completa tu stack</h2>
+</div>
+<a class="font-label-md text-label-md text-on-surface uppercase border-b border-primary pb-1 hover:text-primary transition-colors" href="#">Ver todos los productos</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Related Card 1 -->
+<div class="bg-surface-container border border-white/5 group relative transition-all hover:border-primary/20">
+<div class="aspect-square overflow-hidden bg-surface-container-low flex items-center justify-center p-12">
+<img class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-110" data-alt="A premium black tub of high-quality whey protein isolate standing prominently in a dark, atmospheric fitness studio. The scene is illuminated with dramatic golden rim lighting that highlights the sleek curves and technical labeling of the container. The background features blurred gym equipment, conveying a sense of professional athletic performance and luxury supplementation. The overall aesthetic is dark, sophisticated, and high-contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwSJyRu5C6EUvDczr8QE9VNWlysUNLpA64XMJw2io6xLVTM9aPViZ4EHX6qTQXUDgUreoje3pkWT6vDO3ti9eyWPHDj_P1UPAmccz0KcZ36DoowbKhSPsMZmoWxXhoiQZ-qIZbI6Sgwih-5bh_mbqTPBCTFd3gWsTcew8o9SaN7__xD8NEt3J_t7FZa2NT7DOASXsZPMQglbpCCcB0rGJ9tk87CzaO2dkwRa3A_JjZZiFILgn63-o1gx9GpDecfMG9xVyhvTrF87Q"/>
+</div>
+<div class="p-8">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Protein</p>
+<h3 class="font-headline-md text-[20px] text-on-surface uppercase mb-4">Iso Whey Zero</h3>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">$185.000</span>
+<button class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-primary hover:text-background transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Related Card 2 -->
+<div class="bg-surface-container border border-white/5 group relative transition-all hover:border-primary/20">
+<div class="aspect-square overflow-hidden bg-surface-container-low flex items-center justify-center p-12">
+<img class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-110" data-alt="A professional-grade pre-workout supplement bottle displayed on a polished black surface with a subtle water reflection. The lighting is cold and clinical, with sharp neon yellow accents that cut through the deep shadows of the dark-mode environment. The bottle features minimalist bold typography and looks like a piece of high-tech gear. The atmosphere is energetic, intense, and focused on peak human performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAytqqmFKaCeF052YxFg06j8mn0GfDf1v8YEgbgYKCfMhrypOHWMVo0Ptbm50fvBkcKBSHSb7NR3OFxp3sRUAsDXykj1v7TpW9LOc_0D_hWLsSnPTTz8yKlPV7W5hsXGrVSZnHaiNFWjMMyYpzGDskpFuXdYgabmhYRsB1LAEJLoQ7l8Cm_blz2e7UrIK_yTWgeGbl8ZTgH0Xw56VM1GLfzliFIFV6brbUZFtai_dmnflGjM4qx8qWWkW4uBlrZu5-3czjeN6NJ4KE"/>
+</div>
+<div class="p-8">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Performance</p>
+<h3 class="font-headline-md text-[20px] text-on-surface uppercase mb-4">Pre-Workout Nitro</h3>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">$65.000</span>
+<button class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-primary hover:text-background transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Related Card 3 -->
+<div class="bg-surface-container border border-white/5 group relative transition-all hover:border-primary/20">
+<div class="aspect-square overflow-hidden bg-surface-container-low flex items-center justify-center p-12">
+<img class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-110" data-alt="A minimalist jar of branched-chain amino acids (BCAA) powder presented in a clean, sophisticated dark-mode aesthetic. The product is surrounded by floating crystalline ice structures and subtle vapor trails to suggest cooling recovery. Soft ambient lighting in deep indigo and warm gold creates a premium, high-end feel. The composition is balanced and elegant, focusing on the technical quality of the supplement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKHlqspdlUtAEvYwuNGpIq9kcez_jNWsc1_V8BbQsmgClcuv58047m9mHJgiMQ8Od_a5zWVyXvrQGbZxwweTILoAgNs9qYQXEQxp4YPF2j7HLYpCfkSl4CgnJwFNK3_9Ib2okpAwKhksESzPKd6L0phBap4BzGnhDBcPwqmp3hHt5LxjzXSKBLvORyImsjs7ed7Ok2boeUWS8VuDcp438mOPsuF4_dfJM52vxyBuvirQqtkyIwYKxF2XiOwMYNmXaHpJufDUXIBx8"/>
+</div>
+<div class="p-8">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Recovery</p>
+<h3 class="font-headline-md text-[20px] text-on-surface uppercase mb-4">BCAA 8:1:1 Elite</h3>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">$55.000</span>
+<button class="w-10 h-10 border border-white/10 flex items-center justify-center hover:bg-primary hover:text-background transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 bg-surface-container-lowest border-t border-white/5">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="md:col-span-4 mb-12 md:mb-0">
+<a class="font-headline-md text-headline-md font-black text-primary mb-6 block" href="#">SUPLE LUGANO</a>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Precision nutricional para atletas de alto rendimiento. Forjando la disciplina a través de la calidad.</p>
+</div>
+<div class="md:col-span-2">
+<h4 class="font-label-md text-label-md text-on-surface uppercase tracking-widest mb-6">Explore</h4>
+<ul class="flex flex-col gap-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shop</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Protein</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Performance</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Recovery</a></li>
+</ul>
+</div>
+<div class="md:col-span-2">
+<h4 class="font-label-md text-label-md text-on-surface uppercase tracking-widest mb-6">Support</h4>
+<ul class="flex flex-col gap-4">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="md:col-span-4">
+<h4 class="font-label-md text-label-md text-on-surface uppercase tracking-widest mb-6">Newsletter</h4>
+<div class="relative">
+<input class="w-full bg-surface-container border-b border-white/30 focus:border-primary outline-none py-3 text-on-surface font-body-md placeholder:text-on-surface-variant transition-all" placeholder="Email Address" type="email"/>
+<button class="absolute right-0 top-1/2 -translate-y-1/2 text-primary">
+<span class="material-symbols-outlined">east</span>
+</button>
+</div>
+</div>
+<div class="md:col-span-12 mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 SUPLE LUGANO. ATHLETIC PRECISION.</p>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">hub</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">stars</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple interactivity for the accordion hover effect if needed
+        document.querySelectorAll('details').forEach((el) => {
+            el.addEventListener('toggle', () => {
+                if(el.open) {
+                    // Close others if needed (optional UX)
+                }
+            });
+        });
+    </script>
+</body></html>

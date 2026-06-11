@@ -1,0 +1,25 @@
+# Proyecto: Suple Lugano - Tienda Online Premium
+
+## Objetivo
+Diseñar una experiencia de e-commerce moderna y sofisticada para la venta de suplementos deportivos, optimizada para una implementación sencilla en Tiendanube.
+
+## Identidad de Marca
+- **Nombre:** Suple Lugano
+- **Valores:** Energía, rendimiento, profesionalismo, confianza.
+- **Estilo Visual:** Minimalismo deportivo (inspiración Gymshark/Nike/Apple).
+
+## Especificaciones de Diseño
+- **Paleta:** #0A0A0A (Fondo), #111111 (Secciones), #FFFFFF (Texto), #C8A45D (Acentos: botones, precios).
+- **Tipografía:** Montserrat ExtraBold (Headings), Inter (Body).
+- **Componentes:**
+    - Header ultra-limpio con navegación simple.
+    - Hero banner con fotografía de alto impacto y tipografía imponente.
+    - Grid de productos con tarjetas minimalistas y fondo blanco/gris muy claro para el producto.
+    - Secciones de "Categorías" con imágenes estilizadas.
+    - Footer profesional con métodos de pago y redes sociales.
+
+## Lista de Pantallas
+1. **Home:** Hero banner, categorías destacadas, productos estrella, sección de confianza/newsletter.
+2. **Catálogo de Productos:** Filtros laterales minimalistas, grid de productos.
+3. **Detalle de Producto:** Galería de imágenes limpia, descripción técnica clara, botón de compra destacado en dorado.
+4. **Carrito de Compras / Checkout:** Proceso simplificado y profesional.
