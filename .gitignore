@@ -29,3 +29,7 @@ playwright-report/
 .atl/
 # Local Pi runtime state
 .pi/
+
+# Lighthouse CI
+.lighthouseci/
+.lhci/
