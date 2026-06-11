@@ -1,0 +1,83 @@
+---
+import { t, formatPrice, isInStock, getPrimaryImage } from '@/lib/tiendanube/helpers';
+import Badge from '../shared/Badge.astro';
+import type { Product } from '@/lib/tiendanube/types';
+
+interface Props {
+	product: Product;
+	currency?: string;
+	categoryName?: string;
+}
+
+const { product, currency = 'ARS', categoryName } = Astro.props;
+const primaryImage = getPrimaryImage(product);
+const inStock = isInStock(product);
+const shortDescription = t(product.description)?.substring(0, 100) || '';
+---
+
+<a href={`/productos/${product.handle}`}
+   class="group block rounded overflow-hidden
+          bg-surface-container border border-white/5
+          hover:border-gold/30 transition-colors duration-150
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+
+	<!-- Image area -->
+	<div class="relative aspect-square overflow-hidden bg-surface-container-high">
+		{primaryImage ? (
+			<img
+				src={primaryImage.src}
+				alt={t(product.name)}
+				loading="lazy"
+				class="w-full h-full object-cover object-center
+				       transition-transform duration-300 group-hover:scale-105"
+			/>
+		) : (
+			<div class="w-full h-full flex items-center justify-center bg-surface-container-high">
+				<span class="font-display uppercase text-headline-lg text-on-surface-variant/20">
+					SL
+				</span>
+			</div>
+		)}
+
+		<!-- Out of stock badge -->
+		{!inStock && (
+			<div class="absolute top-3 right-3">
+				<Badge text="Agotado" variant="sold-out" />
+			</div>
+		)}
+	</div>
+
+	<!-- Card body -->
+	<div class="p-4 lg:p-5">
+		<!-- Category eyebrow -->
+		{categoryName && (
+			<p class="font-body uppercase text-label-sm text-on-surface-variant/70 mb-1 tracking-wider">
+				{categoryName}
+			</p>
+		)}
+
+		<!-- Product name -->
+		<h3 class="text-body-md font-semibold text-on-surface leading-snug mb-1 line-clamp-2">
+			{t(product.name)}
+		</h3>
+
+		<!-- Short description -->
+		{shortDescription && (
+			<p class="text-label-sm text-on-surface-variant/70 mb-3 line-clamp-2">
+				{shortDescription}
+			</p>
+		)}
+
+		<!-- Price row -->
+		<div class="flex items-baseline gap-3">
+			<span class="text-body-lg font-semibold text-gold">
+				{formatPrice(product.price, currency)}
+			</span>
+			{product.compare_at_price && (
+				<span class="text-body-md text-on-surface-variant/50 line-through">
+					{formatPrice(product.compare_at_price, currency)}
+				</span>
+			)}
+		</div>
+	</div>
+</a>

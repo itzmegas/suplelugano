@@ -1,0 +1,61 @@
+---
+import { t } from '@/lib/tiendanube/helpers';
+import type { Category } from '@/lib/tiendanube/types';
+
+interface Props {
+	categories: Category[];
+}
+
+const { categories } = Astro.props;
+---
+
+<section class="px-5 md:px-8 lg:px-16 py-section-md bg-floor">
+	<div class="max-w-container mx-auto">
+		<h2 class="font-display uppercase text-headline-md text-on-surface mb-2">
+			Categorías
+		</h2>
+		<hr class="border-none h-px bg-white/5 mt-4 mb-8" />
+
+		{categories.length > 0 ? (
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+				{categories.slice(0, 4).map((category, index) => (
+					<a href={`/${category.handle}`}
+					   class={["block relative overflow-hidden rounded group",
+						   		"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+						   		index === 0 ? "aspect-[4/5] lg:row-span-2" : "aspect-square"
+					   ].join(' ')}
+					   aria-label={t(category.name)}>
+						<!-- Placeholder background for categories without images -->
+						<div class:list={[
+							"absolute inset-0 bg-surface-container",
+							index === 0 ? " lg:row-span-2" : "",
+						]}>
+							<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-surface-container-high to-surface-container">
+								<span class="font-display uppercase text-headline-lg text-on-surface-variant/20">
+									{t(category.name).charAt(0)}
+								</span>
+							</div>
+						</div>
+
+						<!-- Gradient overlay -->
+						<div class="absolute inset-0 bg-gradient-to-t from-floor/80 via-transparent to-transparent"></div>
+
+						<!-- Text overlay -->
+						<div class:list={[
+							"absolute bottom-0 left-0",
+							index === 0 ? "p-6" : "p-4",
+						]}>
+							<p class="font-display uppercase text-headline-md text-on-surface">
+								{t(category.name)}
+							</p>
+						</div>
+					</a>
+				))}
+			</div>
+		) : (
+			<p class="text-body-lg text-on-surface-variant py-16 text-center">
+				Próximamente más categorías.
+			</p>
+		)}
+	</div>
+</section>
