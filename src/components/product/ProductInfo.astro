@@ -1,0 +1,114 @@
+---
+import { t, formatPrice, isInStock, buildProductUrl } from '@/lib/tiendanube/helpers';
+import Badge from '../shared/Badge.astro';
+import VariantSelector from './VariantSelector.tsx';
+import type { Product } from '@/lib/tiendanube/types';
+
+interface Props {
+	product: Product;
+	currency?: string;
+	categoryName?: string;
+}
+
+const { product, currency = 'ARS', categoryName } = Astro.props;
+const inStock = isInStock(product);
+const cartUrl = buildProductUrl(product.handle);
+const shortDescription = t(product.description)?.substring(0, 200) || '';
+
+// Parse tags into feature list
+const features = product.tags
+	? product.tags.split(',').map((tag: string) => tag.trim()).filter(Boolean).slice(0, 4)
+	: [];
+---
+
+<div class="flex flex-col gap-6">
+	<!-- Category eyebrow -->
+	{categoryName && (
+		<p class="font-body uppercase text-label-md tracking-wider text-gold">
+			{categoryName}
+		</p>
+	)}
+
+	<!-- Product name -->
+	<h1 class="font-display uppercase text-headline-lg-mobile lg:text-headline-lg text-on-surface leading-tight">
+		{t(product.name)}
+	</h1>
+
+	<!-- Price block -->
+	<div class="flex items-baseline gap-4">
+		<span class="font-body text-display-lg text-gold font-bold leading-none">
+			{formatPrice(product.price, currency)}
+		</span>
+		{product.compare_at_price && (
+			<span class="text-body-lg text-on-surface-variant/60 line-through">
+				{formatPrice(product.compare_at_price, currency)}
+			</span>
+		)}
+	</div>
+
+	<!-- Out-of-stock badge -->
+	{!inStock && <Badge text="Agotado" variant="sold-out" />}
+
+	<!-- Short description -->
+	{shortDescription && (
+		<p class="text-body-lg text-on-surface-variant leading-relaxed max-w-prose">
+			{shortDescription}
+		</p>
+	)}
+
+	<!-- Feature list from tags -->
+	{features.length > 0 && (
+		<ul class="space-y-2 list-none">
+			{features.map((feature: string) => (
+				<li class="flex items-center gap-3 text-body-md text-on-surface">
+					<svg class="w-4 h-4 text-gold shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+					</svg>
+					<span class="font-body uppercase text-label-md tracking-wide">{feature}</span>
+				</li>
+			))}
+		</ul>
+	)}
+
+	<!-- Variant selector island (if product has variants) -->
+	{product.variants.length > 1 && (
+		<VariantSelector client:load product={product} currency={currency} />
+	)}
+
+	<!-- Add to cart button -->
+	{inStock ? (
+		<a href={cartUrl}
+		   rel="noopener"
+		   target="_self"
+		   aria-label="Agregar al carrito — ir a Tiendanube"
+		   class="w-full inline-flex items-center justify-center gap-3 rounded
+		          bg-gold text-gold-on px-8 py-4
+		          font-display uppercase text-label-md tracking-wide
+		          hover:bg-gold-light transition-colors duration-150
+		          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold
+		          focus-visible:ring-offset-2 focus-visible:ring-offset-floor">
+			Agregar al Carrito
+			<svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+			</svg>
+		</a>
+	) : (
+		<button
+			type="button"
+			disabled
+			aria-disabled="true"
+			class="w-full inline-flex items-center justify-center gap-3 rounded
+			       bg-surface-container-high text-on-surface-variant/40
+			       px-8 py-4 font-display uppercase text-label-md tracking-wide
+			       cursor-not-allowed opacity-40">
+			Agotado
+		</button>
+	)}
+
+	<!-- Free shipping note -->
+	{product.free_shipping && (
+		<p class="text-label-sm text-gold text-center">
+			Envío gratis
+		</p>
+	)}
+</div>

@@ -1,0 +1,50 @@
+---
+import { t } from '@/lib/tiendanube/helpers';
+
+interface Props {
+	description?: string;
+}
+
+const { description = '' } = Astro.props;
+const hasDescription = description && description.trim().length > 0;
+---
+
+{hasDescription && (
+	<section class="border-t border-white/5 mt-8">
+		<details class="group border-b border-white/10">
+			<summary class="flex items-center justify-between py-5 cursor-pointer list-none
+			                [&::-webkit-details-marker]:hidden
+			                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded">
+				<span class="font-display uppercase text-label-md tracking-wider text-on-surface">
+					Información Nutricional
+				</span>
+				<svg class="w-4 h-4 text-on-surface-variant transition-transform duration-200 group-open:rotate-180"
+				     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+				</svg>
+			</summary>
+			<div class="pb-6 text-body-md text-on-surface-variant
+			            [&_table]:w-full [&_td]:py-2 [&_td]:border-b [&_td]:border-white/5
+			            [&_tr:last-child_td]:border-none">
+				<p set:html={description} />
+			</div>
+		</details>
+
+		<details class="group border-b border-white/10">
+			<summary class="flex items-center justify-between py-5 cursor-pointer list-none
+			                [&::-webkit-details-marker]:hidden
+			                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded">
+				<span class="font-display uppercase text-label-md tracking-wider text-on-surface">
+					Uso Sugerido
+				</span>
+				<svg class="w-4 h-4 text-on-surface-variant transition-transform duration-200 group-open:rotate-180"
+				     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+				</svg>
+			</summary>
+			<div class="pb-6 text-body-md text-on-surface-variant">
+				<p>Consultá las indicaciones del envase o consultá con un profesional de la salud.</p>
+			</div>
+		</details>
+	</section>
+)}

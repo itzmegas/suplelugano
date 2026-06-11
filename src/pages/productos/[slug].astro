@@ -1,0 +1,87 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProductGallery from '../../components/product/ProductGallery.tsx';
+import ProductInfo from '../../components/product/ProductInfo.astro';
+import NutritionalInfo from '../../components/product/NutritionalInfo.astro';
+import RelatedProducts from '../../components/product/RelatedProducts.astro';
+import Divider from '../../components/shared/Divider.astro';
+import { t, formatPrice, isInStock, getPrimaryImage, buildProductUrl } from '@/lib/tiendanube/helpers';
+import type { Category, Product } from '@/lib/tiendanube/types';
+import placeholderProductsData from '../../data/placeholder-products';
+
+interface Props {
+	product: Product;
+	allCategories: Category[];
+	currency?: string;
+}
+
+export function getStaticPaths() {
+	const categories: Category[] = [
+		{ id: 1, name: { es: 'Proteínas' }, description: { es: '' }, handle: 'proteinas', parent: null, subcategories: [], google_shopping_category: null },
+		{ id: 2, name: { es: 'Creatina' }, description: { es: '' }, handle: 'creatina', parent: null, subcategories: [], google_shopping_category: null },
+		{ id: 3, name: { es: 'Pre Entrenos' }, description: { es: '' }, handle: 'pre-entrenos', parent: null, subcategories: [], google_shopping_category: null },
+		{ id: 4, name: { es: 'Vitaminas' }, description: { es: '' }, handle: 'vitaminas', parent: null, subcategories: [], google_shopping_category: null },
+	];
+
+	// Add full product details with images placeholder to the products
+	const products: Product[] = placeholderProductsData.map((p) => ({
+		...p,
+		images: [
+			{ id: p.id * 10, src: `https://placehold.co/600x600/111111/e5e2e1?text=${encodeURIComponent(t(p.name))}`, alt: t(p.name), position: 1, width: 600, height: 600 },
+		],
+	}));
+
+	return products.map((product) => ({
+		params: { slug: product.handle },
+		props: { product, allCategories: categories, currency: 'ARS' },
+	}));
+}
+
+const { product, allCategories, currency = 'ARS' } = Astro.props;
+const categoryName = allCategories.find((c) => product.categories.includes(c.id))?.name
+	? t(allCategories.find((c) => product.categories.includes(c.id))!.name)
+	: '';
+const primaryImage = getPrimaryImage(product);
+const cartUrl = buildProductUrl(product.handle);
+
+// Related products: other products from the same category (excluding current)
+const relatedProducts = placeholderProductsData
+	.filter((p) => p.id !== product.id && p.categories.some((cid) => product.categories.includes(cid)))
+	.slice(0, 4);
+---
+
+<SiteLayout
+	title={`${t(product.name)} | Suple Lugano`}
+	description={t(product.description)?.substring(0, 160) || `Comprá ${t(product.name)} online.`}
+	canonicalUrl={`${import.meta.env.PUBLIC_SITE_URL || 'https://suplelugano.com'}/productos/${product.handle}`}
+	ogImage={primaryImage?.src}
+>
+	<!-- PDP: 2-col layout on desktop, single col on mobile -->
+	<section class="px-5 md:px-8 lg:px-16 py-section-md bg-floor">
+		<div class="max-w-container mx-auto">
+			<div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12">
+				<!-- Left: Product Gallery -->
+				<div>
+					<ProductGallery client:load images={product.images} productName={t(product.name)} />
+				</div>
+
+				<!-- Right: Product Info -->
+				<div>
+					<ProductInfo product={product} currency={currency} categoryName={categoryName} />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Nutritional Info -->
+	<section class="px-5 md:px-8 lg:px-16 bg-floor">
+		<div class="max-w-container mx-auto max-w-3xl">
+			<NutritionalInfo description={t(product.description)} />
+		</div>
+	</section>
+
+	<Divider />
+
+	<!-- Related Products -->
+	<RelatedProducts products={relatedProducts} currency={currency} heading="También te puede interesar" />
+</SiteLayout>

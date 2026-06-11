@@ -1,7 +1,7 @@
-import { useState } from 'preact/hooks';
-import type { Product } from '@/lib/tiendanube/types';
+import { useState } from "preact/hooks";
+import type { Product } from "@/lib/tiendanube/types";
 
-type SortKey = 'default' | 'price-asc' | 'price-desc';
+type SortKey = "default" | "price-asc" | "price-desc";
 
 interface Props {
 	products: Product[];
@@ -11,7 +11,7 @@ interface Props {
 function formatPrice(price: string, _currency?: string): string {
 	const num = parseFloat(price);
 	if (isNaN(num)) return price;
-	const formatted = Math.round(num).toLocaleString('es-AR', {
+	const formatted = Math.round(num).toLocaleString("es-AR", {
 		minimumFractionDigits: 0,
 		maximumFractionDigits: 0,
 	});
@@ -19,11 +19,11 @@ function formatPrice(price: string, _currency?: string): string {
 }
 
 function t(field: Record<string, string>): string {
-	if (field['es'] !== undefined) return field['es'];
-	if (field['es-AR'] !== undefined) return field['es-AR'];
+	if (field["es"] !== undefined) return field["es"];
+	if (field["es-AR"] !== undefined) return field["es-AR"];
 	const keys = Object.keys(field);
 	if (keys.length > 0) return field[keys[0]];
-	return '';
+	return "";
 }
 
 function isInStock(product: Product): boolean {
@@ -32,7 +32,13 @@ function isInStock(product: Product): boolean {
 	);
 }
 
-function ProductCardItem({ product, currency }: { product: Product; currency: string }) {
+function ProductCardItem({
+	product,
+	currency,
+}: {
+	product: Product;
+	currency: string;
+}) {
 	const primaryImage = product.images?.[0] || null;
 	const inStock = isInStock(product);
 
@@ -53,12 +59,16 @@ function ProductCardItem({ product, currency }: { product: Product; currency: st
 						/>
 					) : (
 						<div class="w-full h-full flex items-center justify-center bg-surface-container-high">
-							<span class="font-display uppercase text-headline-lg text-on-surface-variant/20">SL</span>
+							<span class="font-display uppercase text-headline-lg text-on-surface-variant/20">
+								SL
+							</span>
 						</div>
 					)}
 					{!inStock && (
 						<div class="absolute top-3 right-3">
-							<span class="inline-block font-display uppercase text-label-sm rounded-full px-3 py-1 bg-surface-container text-outline border border-outline/30">Agotado</span>
+							<span class="inline-block font-display uppercase text-label-sm rounded-full px-3 py-1 bg-surface-container text-outline border border-outline/30">
+								Agotado
+							</span>
 						</div>
 					)}
 				</div>
@@ -84,12 +94,12 @@ function ProductCardItem({ product, currency }: { product: Product; currency: st
 	);
 }
 
-export default function CatalogIsland({ products, currency = 'ARS' }: Props) {
-	const [sort, setSort] = useState<SortKey>('default');
+export default function CatalogIsland({ products, currency = "ARS" }: Props) {
+	const [sort, setSort] = useState<SortKey>("default");
 
 	const sorted = [...products].sort((a, b) => {
-		if (sort === 'price-asc') return parseFloat(a.price) - parseFloat(b.price);
-		if (sort === 'price-desc') return parseFloat(b.price) - parseFloat(a.price);
+		if (sort === "price-asc") return parseFloat(a.price) - parseFloat(b.price);
+		if (sort === "price-desc") return parseFloat(b.price) - parseFloat(a.price);
 		return 0;
 	});
 
