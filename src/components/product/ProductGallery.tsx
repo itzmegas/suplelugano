@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useState } from "preact/hooks";
 
 interface GalleryImage {
 	id: number;
@@ -17,10 +17,10 @@ export default function ProductGallery({ images, productName }: Props) {
 	const active = images[activeIdx];
 
 	const handleKeyDown = (e: KeyboardEvent) => {
-		if (e.key === 'ArrowRight') {
+		if (e.key === "ArrowRight") {
 			setActiveIdx((i) => Math.min(i + 1, images.length - 1));
 		}
-		if (e.key === 'ArrowLeft') {
+		if (e.key === "ArrowLeft") {
 			setActiveIdx((i) => Math.max(i - 1, 0));
 		}
 	};
@@ -28,7 +28,9 @@ export default function ProductGallery({ images, productName }: Props) {
 	if (!images || images.length === 0) {
 		return (
 			<div class="aspect-square lg:aspect-[4/3] rounded overflow-hidden bg-surface-container-high flex items-center justify-center">
-				<span class="font-display uppercase text-display-lg text-on-surface-variant/20">SL</span>
+				<span class="font-display uppercase text-display-lg text-on-surface-variant/20">
+					SL
+				</span>
 			</div>
 		);
 	}
@@ -64,11 +66,16 @@ export default function ProductGallery({ images, productName }: Props) {
 							aria-pressed={idx === activeIdx}
 							class={`shrink-0 w-20 h-20 rounded overflow-hidden border-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
 								idx === activeIdx
-									? 'border-gold'
-									: 'border-white/10 hover:border-white/30'
+									? "border-gold"
+									: "border-white/10 hover:border-white/30"
 							}`}
 						>
-							<img src={img.src} alt="" class="w-full h-full object-cover" aria-hidden="true" />
+							<img
+								src={img.src}
+								alt=""
+								class="w-full h-full object-cover"
+								aria-hidden="true"
+							/>
 						</button>
 					))}
 				</div>
