@@ -65,7 +65,7 @@ const categoryName = t(category.name);
 
 					<!-- Preact island with sort — hidden until JS loads -->
 					<div id="catalog-island" class="hidden">
-						<CatalogIsland client:load products={JSON.parse(JSON.stringify(products))} currency={currency} />
+						<CatalogIsland client:load products={products} currency={currency} />
 					</div>
 				</div>
 			</div>

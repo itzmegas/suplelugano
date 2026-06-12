@@ -6,4 +6,7 @@ export default defineConfig({
 	output: "static",
 	site: process.env.PUBLIC_SITE_URL || "https://suplelugano.com",
 	integrations: [preact(), tailwind()],
+	image: {
+		domains: ["tiendanube.com", "mitiendanube.com", "placehold.co"],
+	},
 });
